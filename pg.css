@@ -1,122 +1,72 @@
-
-
-.navbar{
-        background-color: transparent;
+/* ========== NAVBAR ========== */
+.navbar {
+    background-color: transparent;
 }
 
-.sign{
+.sign {
     border-style: solid;
-    border-width:1px;
+    border-width: 1px;
     border-radius: 7px;
 }
 
-.navbar-nav{
-  display: flex; 
-  gap: 45px; 
+.navbar-nav {
+    display: flex;
+    gap: 45px;
 }
-h1{
+
+/* ========== HERO SECTION ========== */
+h1 {
     margin-top: 20px;
 }
 
-p{
+p {
     margin-top: 20px;
 }
 
-.img{
+.img {
     width: 500px;
     height: 500px;
 }
 
-.shadow-lg{
+.shadow-lg {
     color: white;
     background-color: rgb(255, 170, 43);
 }
 
-.play-icon{
+.play-icon {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 50px;
     height: 50px;
     border-radius: 50%;
-
     background-color: #DF6951;
     color: white;
-
-    font-size: 18px; 
+    font-size: 18px;
     padding-left: 3px;
 }
 
-
 .hero-section .col-lg-6 {
-   
     position: relative;
 }
 
-
 .hero-background-shape {
     position: absolute;
-    
-    
-    z-index: 0; 
-    
-
-    top: -50px;   
-    right: -100px; 
-    width: 120%;   
-    height: auto;  
-    
-  
+    z-index: 0;
+    top: -50px;
+    right: -100px;
+    width: 120%;
+    height: auto;
 }
 
 .hero-traveler-image {
-    position: relative; 
-    z-index: 1; 
+    position: relative;
+    z-index: 1;
 }
 
-
-
-@media (max-width: 991.98px) {
-    
-  
-    .navbar-nav {
-        gap: 0;
-    }
-    
-   
-    
-    .hero-section h1 {
-        font-size: 3rem !important; 
-    }
-    
-    .hero-section p br,
-    .hero-section h1 br {
-        display: none;
-    }
-
-    .hero-section .d-flex {
-        justify-content: center !important; 
-        margin-bottom: 20px; 
-    }
-    
-
-    .hero-background-shape {
-        display: none;
-    }
-    
-    .hero-traveler-image {
-        max-width: 80%;
-        height: auto;
-    }
-    
-   
-    .hero-section .col-lg-6.text-center.position-relative {
-        margin-top: 2rem;
-    }
-}
-
+/* ========== SERVICES SECTION ========== */
 .services-section {
-    margin-top: 5rem; 
+    margin-top: 5rem;
 }
 
 .services-section .row {
@@ -124,15 +74,15 @@ p{
 }
 
 .services-section .subtitle {
-    color: #5E6282; 
+    color: #5E6282;
 }
 
 .service-card {
     background-color: white;
-    border-radius: 36px; 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    border-radius: 36px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s, box-shadow 0.3s;
-    min-height: 350px; 
+    min-height: 350px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -146,15 +96,14 @@ p{
 }
 
 .service-card:hover {
-    transform: translateY(-10px); 
+    transform: translateY(-10px);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
 }
 
 .active-card {
-    background-color: white; 
-    box-shadow: none; 
+    background-color: white;
+    box-shadow: none;
 }
-
 
 .active-card h5,
 .active-card p,
@@ -163,113 +112,752 @@ p{
     z-index: 1;
 }
 
-@media (max-width: 768px) {
-    .decore-element {
-        display: none;
-    }
-}
-
-
-Eu entendo que você quer que a sua seção "Top Destinations" fique exatamente igual à imagem de referência.
-
-Pela sua última imagem, percebi que você ainda está com o código antigo dos cards de destino no seu HTML, o que está impedindo o espaçamento correto das imagens e o efeito de sombra.
-
-Para resolver isso de forma definitiva, você deve fazer DUAS coisas:
-
-Atualizar o HTML (todos os 3 cartões) para incluir a nova div image-container.
-
-Garantir que o CSS mais recente (que eu te enviei) esteja no seu arquivo pg.css.
-
-1. HTML Corrigido (Atualização Essencial)
-Você precisa envolver cada tag <img> com a div class="image-container".
-
-Altere esta parte do seu HTML (nos 3 cartões de destino):
-
-Seu HTML ATUAL:	HTML CORRIGIDO (Como deve ficar):
-html <div class="destination-card position-relative overflow-hidden"> <img src="..." class="img-fluid w-100 mb-3" alt="..."> <div class="card-body ...">...</div> </div>	html <div class="destination-card position-relative"> <div class="image-container"> <img src="..." alt="..."> </div> <div class="card-body ...">...</div> </div>
-
-Exportar para as Planilhas
-🚨 Remova as classes overflow-hidden, img-fluid, w-100, e mb-3 da tag <img> e do contêiner .destination-card nos três cartões.
-2. CSS Final (Sem Comentários)
-Certifique-se de que o seu pg.css contenha estas regras exatas (substituindo todas as regras antigas de destinos):
-
-CSS
-
+/* ========== DESTINATIONS SECTION ========== */
 .destinations-section {
     padding-top: 5rem;
     padding-bottom: 5rem;
-    overflow-x: hidden;
 }
 
 .destinations-section .subtitle {
     color: #5E6282;
+    letter-spacing: 2px;
 }
 
 .destinations-section .row {
     align-items: flex-start;
 }
 
+/* Card de destino */
 .destination-card {
-    background-color: white;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 20px 50px rgba(0, 0, 0, 0.05);
+    background-color: #FFFFFF;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     border-radius: 24px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: all 0.4s ease;
 }
 
 .destination-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), 0 25px 60px rgba(0, 0, 0, 0.1);
+    transform: translateY(-15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
+/* Container da imagem */
 .image-container {
-    padding: 18px 18px 0 18px; 
-    border-radius: 24px 24px 0 0; 
+    padding: 0;
+    background-color: #FFFFFF;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
 }
 
-.destination-card img {
-    height: 280px;
-    object-fit: cover;
+/* Imagem do destino */
+.destination-card .image-container img {
     width: 100%;
-    border-radius: 24px;
-    display: block; 
+    height: 400px;
+    object-fit: cover;
+    border-radius: 24px 24px 0 0;
+    display: block;
+    transition: transform 0.4s ease;
 }
 
+.destination-card:hover .image-container img {
+    transform: scale(1.05);
+}
+
+/* Corpo do card */
 .destination-card .card-body {
-    padding-top: 1rem !important;
+    padding: 1.2rem 1.5rem 1.5rem 1.5rem !important;
+    background-color: #FFFFFF;
+    border-radius: 0 0 24px 24px;
+}
+
+.destination-card .card-title {
+    font-size: 1.125rem;
+    color: #181E4B;
+    margin-bottom: 0;
+}
+
+.destination-card .price {
+    font-size: 1rem;
+    color: #5E6282;
 }
 
 .destination-card .card-text {
-    margin-top: 5px;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    line-height: 1.5;
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    color: #5E6282;
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
 }
 
+/* Ícone da seta */
 .destination-card .card-text img {
-    width: 16px; 
-    height: 16px;
+    width: 16px !important;
+    height: 16px !important;
     object-fit: contain;
-    margin-bottom: 3px;
-    margin-right: 5px;
+    margin-right: 8px;
+    border-radius: 0 !important;
 }
 
+/* Linhas decorativas */
 .destination-decore-lines {
     position: absolute;
-    z-index: 0; 
-    top: 50%;
-    right: -100px;
-    background-color: transparent; 
-    width: 250px;
-    height: 250px;
-    transform: translateY(-50%) rotate(5deg);
+    bottom: -30px;
+    right: -50px;
+    width: 100px;
+    height: 100px;
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        #E8E8E8 8px,
+        #E8E8E8 10px
+    );
+    border-radius: 50%;
+    z-index: -1;
 }
 
+/* ========== RESPONSIVE ========== */
 @media (max-width: 991.98px) {
+    .navbar-nav {
+        gap: 0;
+    }
+
+    .hero-section h1 {
+        font-size: 3rem !important;
+    }
+
+    .hero-section p br,
+    .hero-section h1 br {
+        display: none;
+    }
+
+    .hero-section .d-flex {
+        justify-content: center !important;
+        margin-bottom: 20px;
+    }
+
+    .hero-background-shape {
+        display: none;
+    }
+
+    .hero-traveler-image {
+        max-width: 80%;
+        height: auto;
+    }
+
+    .hero-section .col-lg-6.text-center.position-relative {
+        margin-top: 2rem;
+    }
+
     .destination-decore-lines {
         display: none;
     }
 
-    .destination-card img {
-        height: 250px;
+    .destination-card .image-container img {
+        height: 320px;
     }
 }
+
+@media (max-width: 768px) {
+    .decore-element {
+        display: none;
+    }
+
+    .destination-card .image-container img {
+        height: 250px;
+    }
+
+    .image-container {
+        padding: 15px 15px 0 15px;
+    }
+}
+
+/* ========== BOOK TRIP SECTION ========== */
+.book-trip-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    position: relative;
+}
+
+.book-trip-section .subtitle {
+    color: #5E6282;
+    letter-spacing: 2px;
+    font-size: 1rem;
+}
+
+/* Ícones dos passos */
+.step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.yellow-icon {
+    background-color: #F0BB1F;
+}
+
+.orange-icon {
+    background-color: #F15A2B;
+}
+
+.blue-icon {
+    background-color: #006380;
+}
+
+.step-item {
+    transition: transform 0.3s ease;
+}
+
+.step-item:hover {
+    transform: translateX(10px);
+}
+
+/* Card de Viagem Principal */
+.trip-card {
+    background: white;
+    border-radius: 26px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-width: 370px;
+    margin-left: auto;
+}
+
+.trip-card-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.trip-card-body {
+    padding: 1.5rem;
+}
+
+.trip-icon {
+    font-size: 18px;
+}
+
+.heart-icon {
+    color: #DF6951;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Card Flutuante "Ongoing" */
+.ongoing-card {
+    position: absolute;
+    bottom: 40px;
+    right: -30px;
+    background: white;
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+    max-width: 260px;
+    z-index: 10;
+}
+
+.ongoing-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Responsivo */
+@media (max-width: 991.98px) {
+    .book-trip-section {
+        text-align: center;
+    }
+
+    .step-item {
+        justify-content: center;
+    }
+
+    .trip-card {
+        margin: 3rem auto 0 auto;
+    }
+
+    .ongoing-card {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin: 2rem auto 0 auto;
+    }
+}
+
+/* ========== TESTIMONIALS SECTION ========== */
+.testimonials-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    background-color: transparent;
+}
+
+.testimonials-section .subtitle {
+    color: #5E6282;
+    letter-spacing: 2px;
+    font-size: 0.875rem;
+}
+
+/* Indicadores de navegação (dots) */
+.testimonial-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #E5E5E5;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-dots .dot.active {
+    background-color: #39425D;
+    width: 12px;
+}
+
+.testimonial-dots .dot:hover {
+    background-color: #39425D;
+}
+
+/* Cards de Depoimentos */
+.testimonial-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.main-card {
+    max-width: 450px;
+    margin-left: 0;
+    z-index: 2;
+}
+
+.secondary-card {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    max-width: 200px;
+    padding: 1rem 1.2rem;
+    z-index: 1;
+    background-color: #FFFFFF;
+}
+
+/* Avatar */
+.testimonial-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Setas de navegação */
+.nav-arrow {
+    background-color: transparent;
+    border: 1px solid #E5E5E5;
+    color: #5E6282;
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-arrow:hover {
+    background-color: #5E6282;
+    color: white;
+    border-color: #5E6282;
+}
+
+/* Texto do depoimento */
+.testimonial-text {
+    color: #5E6282;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.testimonial-name {
+    color: #5E6282;
+    font-size: 1rem;
+}
+
+.testimonial-location {
+    color: #5E6282;
+    font-size: 0.875rem;
+}
+
+/* Logos das Empresas */
+.logos-container {
+    padding-top: 2rem;
+    background: transparent;
+}
+
+.company-logo {
+    height: 35px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    opacity: 1;
+    transition: all 0.3s ease;
+    background: transparent;
+    padding: 0;
+    border: none;
+    filter: grayscale(0%);
+}
+
+/* Quando hover no container, deixa todos cinza */
+.logos-container:hover .company-logo {
+    filter: grayscale(100%);
+    opacity: 0.5;
+}
+
+/* Quando hover no logo específico, ele fica colorido */
+.company-logo:hover {
+    filter: grayscale(0%) !important;
+    opacity: 1 !important;
+    transform: scale(1.1);
+}
+
+/* CSS específico para o Expedia remover fundo branco */
+.expedia-logo {
+    filter: drop-shadow(0 0 0 transparent);
+    mix-blend-mode: darken;
+}
+
+/* Mantém o efeito do Expedia no hover */
+.expedia-logo:hover {
+    filter: drop-shadow(0 0 0 transparent) grayscale(0%) !important;
+    mix-blend-mode: darken;
+}
+
+/* Responsivo */
+@media (max-width: 991.98px) {
+    .testimonials-section {
+        text-align: center;
+    }
+
+    .testimonial-dots {
+        justify-content: center;
+    }
+
+    .main-card {
+        margin: 3rem auto 0 auto;
+    }
+
+    .secondary-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        margin: 2rem auto 0 auto;
+        max-width: 100%;
+    }
+
+    .logos-container {
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .company-logo {
+        height: 30px;
+        margin: 10px;
+    }
+
+    .secondary-card {
+        display: none;
+    }
+}
+
+  :root {
+            --cor-principal-roxo: #7C4DFF;
+            --cor-texto-principal: #333;
+            --cor-texto-secundario: #666;
+            --cor-fundo-claro: #f8f8f8;
+            --cor-rodape-fundo: #fff;
+            --cor-botao-laranja: #FF8D69;
+            --cor-rodape-links: #333;
+        }
+
+        /* Estilos Globais */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--cor-fundo-claro);
+            color: var(--cor-texto-principal);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--cor-texto-secundario);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Seção de Newsletter */
+        .newsletter-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .newsletter-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--cor-rodape-fundo);
+            border-radius: 50px; /* Borda arredondada grande */
+            padding: 60px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 1; /* Para garantir que o conteúdo fique sobre o fundo */
+        }
+
+        .newsletter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle at top right, rgba(124, 77, 255, 0.1) 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(124, 77, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            /* Tentativa de replicar o padrão de linhas sutis */
+            background-size: 1500px 1500px;
+            background-position: -500px -500px;
+            opacity: 0.6;
+        }
+
+        .newsletter-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: var(--cor-texto-principal);
+        }
+
+        .subscribe-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-input-wrapper {
+            position: relative;
+            flex-grow: 1;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            font-size: 16px;
+        }
+
+        .email-input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--cor-texto-secundario);
+        }
+
+        .subscribe-button {
+            padding: 15px 30px;
+            background-color: var(--cor-botao-laranja);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .subscribe-button:hover {
+            background-color: #e57a5e;
+        }
+
+        /* Ícone de avião de papel no canto */
+        .paper-plane-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #7C4DFF, #A188FF); /* Gradiente roxo */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(124, 77, 255, 0.5);
+        }
+
+        .paper-plane-icon i {
+            color: white;
+            font-size: 20px;
+            transform: rotate(-45deg); /* Gira para parecer um avião voando */
+        }
+
+        /* Rodapé */
+        .footer {
+            background-color: var(--cor-rodape-fundo);
+            padding: 80px 50px 30px 50px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 150px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--cor-rodape-links);
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--cor-texto-secundario);
+            max-width: 200px;
+        }
+
+        .column-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--cor-rodape-links);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--cor-texto-secundario);
+            font-size: 15px;
+        }
+
+        /* Seção de Mídias Sociais e Apps */
+        .social-app-column {
+            flex: 1.5;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            color: white;
+            font-size: 18px;
+            background-color: #ddd; /* Cor de fundo padrão */
+            transition: transform 0.2s;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Cores específicas para ícones */
+        .social-icon.facebook { background-color: #4267B2; }
+        .social-icon.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .social-icon.twitter { background-color: #1DA1F2; }
+
+
+        .app-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .app-links img {
+            height: 40px;   
+            border-radius: 5px;
+        }
+        
+        /* Texto de Direitos Autorais */
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+            font-size: 14px;
+            color: var(--cor-texto-secundario);
+        }
+
+        /* Responsividade básica */
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-column {
+                min-width: 100%;
+            }
+
+            .social-app-column {
+                text-align: center;
+            }
+
+            .social-icons, .app-links {
+                justify-content: center;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-button {
+                width: 100%;
+            }
+
+            .paper-plane-icon {
+                top: 10px;
+                right: 10px;
+            }
+        }
